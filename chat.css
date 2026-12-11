@@ -1,0 +1,249 @@
+* {
+    box-sizing: border-box;
+}
+
+body.chat-page {
+    min-height: 100vh;
+    margin: 0;
+    padding: 32px 16px;
+    background: #f3f5f7;
+    color: #172033;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.chat-layout {
+    display: grid;
+    grid-template-areas: "left chat right";
+    grid-template-columns: minmax(0, 300px) minmax(0, 760px) minmax(0, 300px);
+    align-items: start;
+    justify-content: center;
+    gap: 24px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.chat-shell {
+    grid-area: chat;
+    display: flex;
+    width: 100%;
+    min-height: min(780px, calc(100vh - 64px));
+    flex-direction: column;
+    padding: 24px;
+    background: #fff;
+    box-shadow: 0 8px 32px rgba(23, 32, 51, 0.12);
+}
+
+.ad-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed #aab4bf;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.ad-slot-top {
+    flex: 0 1 320px;
+    width: 320px;
+    max-width: 100%;
+    height: 50px;
+    margin-left: auto;
+}
+
+.ad-slot-left {
+    grid-area: left;
+}
+
+.ad-slot-right {
+    grid-area: right;
+}
+
+.ad-slot-sidebar {
+    width: 300px;
+    max-width: 100%;
+    aspect-ratio: 6 / 5;
+    margin-top: 150px;
+}
+
+.back-link {
+    align-self: flex-start;
+    margin-bottom: 20px;
+    color: #176b34;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.chat-profile {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e2e6eb;
+}
+
+.chat-profile img {
+    width: 88px;
+    height: 88px;
+    object-fit: cover;
+}
+
+.chat-profile h1 {
+    margin: 0 0 8px;
+    font-size: 1.5rem;
+}
+
+.chat-online {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: #526071;
+}
+
+.chat-online span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #22a447;
+}
+
+.chat-messages {
+    display: flex;
+    flex: 1;
+    min-height: 260px;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    padding: 24px 4px;
+}
+
+.message {
+    max-width: min(85%, 520px);
+    margin: 0;
+    padding: 12px 16px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.assistant-message {
+    align-self: flex-start;
+    background: #eef1f4;
+}
+
+.user-message {
+    align-self: flex-end;
+    background: #198f3d;
+    color: #fff;
+}
+
+.chat-form {
+    display: flex;
+    gap: 10px;
+    border-top: 1px solid #e2e6eb;
+    padding-top: 16px;
+}
+
+.chat-form input {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid #cbd2da;
+    font: inherit;
+}
+
+.chat-form button {
+    min-width: 92px;
+    padding: 0 18px;
+    border: 0;
+    background: #198f3d;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.chat-form button:hover {
+    background: #147532;
+}
+
+.chat-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.chat-status {
+    min-height: 1.25em;
+    margin: 10px 0 0;
+    color: #9c2c2c;
+    font-size: 0.9rem;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+@media (max-width: 520px) {
+    body.chat-page {
+        padding: 0;
+    }
+
+    .chat-layout {
+        grid-template-areas:
+            "chat"
+            "left"
+            "right";
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .chat-shell {
+        min-height: 100vh;
+        padding: 20px 16px;
+    }
+
+    .ad-slot-sidebar {
+        justify-self: center;
+        margin-top: 0;
+    }
+
+    .chat-profile img {
+        width: 72px;
+        height: 72px;
+    }
+}
+
+@media (min-width: 521px) and (max-width: 1439px) {
+    .chat-layout {
+        max-width: 760px;
+        grid-template-areas:
+            "chat chat"
+            "left right";
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .chat-shell {
+        max-width: 760px;
+        justify-self: center;
+        grid-column: 1 / -1;
+    }
+
+    .ad-slot-sidebar {
+        justify-self: center;
+        margin-top: 0;
+    }
+}

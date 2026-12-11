@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chat with an AI profile">
+    <title>Chat - TechTrendery</title>
+    <link rel="stylesheet" href="chat.css">
+    <script src="chat.js" defer></script>
+</head>
+<body class="chat-page">
+    <div class="chat-layout">
+        <aside class="ad-slot ad-slot-sidebar ad-slot-left" aria-label="Advertisement, 300 by 250">
+            300 x 250 ad slot
+        </aside>
+        <main class="chat-shell">
+            <a class="back-link" href="index.html">← Back to profiles</a>
+            <header class="chat-profile">
+                <img id="profile-image" src="images/1.jpg" alt="Selected profile">
+                <div>
+                    <h1 id="profile-name">Profile</h1>
+                    <p class="chat-online"><span aria-hidden="true"></span>Online</p>
+                </div>
+                <div class="ad-slot ad-slot-top" aria-label="Advertisement, 320 by 50">
+                    320 x 50 ad slot
+                </div>
+            </header>
+            <section id="chat-messages" class="chat-messages" aria-label="Chat messages" aria-live="polite">
+                <p class="message assistant-message">Hi! I’m here to chat. What would you like to talk about?</p>
+            </section>
+            <form id="chat-form" class="chat-form">
+                <label class="visually-hidden" for="message-input">Your message</label>
+                <input id="message-input" name="message" type="text" maxlength="4000" placeholder="Type a message..." autocomplete="off" required>
+                <button id="send-button" type="submit">Send</button>
+            </form>
+            <p id="chat-status" class="chat-status" role="status"></p>
+        </main>
+        <aside class="ad-slot ad-slot-sidebar ad-slot-right" aria-label="Advertisement, 300 by 250">
+            300 x 250 ad slot
+        </aside>
+    </div>
+</body>
+</html>

@@ -1,0 +1,119 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    background: #f3f5f7;
+    color: #172033;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.blog {
+    width: min(1480px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 48px 0;
+}
+
+h1 {
+    margin: 0 0 32px;
+    text-align: center;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    justify-items: center;
+}
+
+.profile-card {
+    margin: 0;
+    width: min(100%, 340px);
+    padding: 10px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(23, 32, 51, 0.18);
+}
+
+.profile-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center;
+}
+
+.online-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 14px 0;
+    color: #263248;
+    font-weight: 600;
+}
+
+.online-status span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #22a447;
+}
+
+.order-button {
+    display: flex;
+    width: 100%;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 6px;
+    background: #198f3d;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.chat-link {
+    border-radius: 12px;
+}
+
+.order-button:hover {
+    background: #147532;
+}
+
+.order-button:focus-visible {
+    outline: 3px solid #172033;
+    outline-offset: 3px;
+}
+
+@media (max-width: 800px) {
+    .profile-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .profile-card {
+        width: min(100%, 300px);
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-card {
+        width: min(100%, 340px);
+    }
+}
